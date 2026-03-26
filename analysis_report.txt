@@ -1,0 +1,44 @@
+================================================================================
+EMPIRICAL ANALYSIS REPORT
+================================================================================
+
+KEY FINDINGS:
+--------------------------------------------------------------------------------
+
+1. BST PERFORMANCE DEGRADATION
+   - Random input (n=10000): 0.0081s
+   - Sorted input (n=10000): 2.1596s
+   - Degradation factor: 267.3x slower!
+   - Height on sorted: 10000 (equals n)
+   ✓ MATCHES O(n) worst-case theory
+
+2. RED-BLACK TREE CONSISTENCY
+   - Random input: 0.0143s
+   - Sorted input: 0.0178s
+   - Height on random: 16
+   - Height on sorted: 24
+   - Theoretical max height: ~26.6
+   ✓ MATCHES O(log n) guaranteed performance
+
+3. HASH TABLE PERFORMANCE
+   - Random input: 0.0026s
+   - Sorted input: 0.0017s
+   - Avg chain (random): 1.21
+   ✓ MATCHES O(1) average-case performance
+
+THEORETICAL VS EMPIRICAL COMPARISON:
+--------------------------------------------------------------------------------
+
+BST:
+  Theory: O(log n) average, O(n) worst case
+  Empirical: ✓ Random shows ~O(log n), sorted degrades to O(n)
+
+Red-Black Tree:
+  Theory: O(log n) guaranteed
+  Empirical: ✓ Consistent O(log n) for all inputs
+
+Hash Table:
+  Theory: O(1) average case
+  Empirical: ✓ Fastest for all operations when collisions low
+
+================================================================================
